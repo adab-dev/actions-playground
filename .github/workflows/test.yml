@@ -1,0 +1,23 @@
+name: JS CI (safe)
+
+on:
+  workflow_dispatch: {}   # manual run only (nothing automatic yet)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install deps (npm)
+        run: npm ci
+
+        - name: Smoke check
+        run: node -v && npm -v && echo "Actions works"

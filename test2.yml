@@ -1,0 +1,18 @@
+name: JS CI (dummy)
+
+on:
+  workflow_dispatch: {}   # manual run only
+
+jobs:
+  dummy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from GitHub Actions"
+
+      - name: Show versions
+        run: |
+          node -v || true
+          npm -v || true
+          python --version || true
+          echo "Runner is ready"
